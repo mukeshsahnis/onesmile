@@ -3,43 +3,36 @@ title: "Cosmetic Dentistry"
 seoTitle: "Cosmetic Dentistry in Gomti Nagar, Lucknow | One Smile"
 description: "Looking for a cosmetic dentist in Gomti Nagar, Lucknow? Explore bonding, veneers and teeth whitening at One Smile Dental Care and book a consultation."
 image: "../../assets/treatments/cosmetic-dentistry.jpg"
-summary: "Enhance the aesthetic beauty of your smile. We correct chips, gaps, stains, and minor misalignments for a brilliant, natural-looking transformation."
+summary: "Compare bonding, whitening and veneers for changes to tooth colour, shape or edges."
 order: 9
-benefits:
-  - "Corrects cosmetic defects like chips, cracks, gaps, and stains"
-  - "Creates a symmetrical, balanced, and radiant smile"
-  - "Uses biocompatible, premium tooth-colored materials"
-  - "Custom-designed around your unique facial symmetry"
-  - "Improves confidence in your social and professional life"
 faqs:
-  - question: "What treatments are included in cosmetic dentistry?"
-    answer: "Cosmetic dentistry includes a range of aesthetic treatments, such as teeth whitening, porcelain veneers, composite bonding, dental crowns, and minor tooth reshaping."
-  - question: "Is cosmetic dentistry only for aesthetics?"
-    answer: "While the primary focus is appearance, many cosmetic procedures also improve the strength and function of your teeth. For instance, a crown protects a weak tooth while restoring its shape."
-  - question: "How long does a cosmetic smile transformation take?"
-    answer: "It varies. Simple treatments like teeth whitening can be completed in a single 1-hour visit, whereas porcelain veneers or a complete smile makeover may take 1 to 2 weeks."
-treatmentTime: "Varies (from 1 hour to 2 weeks)"
+  - question: "How do I choose between whitening and veneers?"
+    answer: "Whitening changes the shade of natural teeth. Veneers cover the front of a tooth and can also change its shape. Ask about enamel removal, upkeep and alternatives before deciding."
+  - question: "Can I ask about just one tooth?"
+    answer: "Yes. Point out the tooth and what you would like to change. Ask how a repair would blend with the neighbouring teeth."
+  - question: "How do I compare costs?"
+    answer: "Check whether the quote is per tooth or for the whole treatment. Ask about preparation, follow-up visits and future repairs."
+treatmentTime: "Depends on the procedure and number of teeth"
 relatedTreatments:
   - "smile-makeover"
   - "veneers"
   - "teeth-whitening"
 ---
 
-## Cosmetic Dentistry in Gomti Nagar, Lucknow
+## Start with the change you want
 
-Your smile is one of your most powerful features. If you feel self-conscious about chipped, stained, spaced, or slightly crooked teeth, **cosmetic dentistry** can help you achieve the dazzling, symmetrical smile you have always desired.
+If one chipped edge bothers you, the conversation will be different from a visit about the colour of several teeth. At One Smile Dental Care in Gomti Nagar you can discuss a specific concern and compare the work involved.
 
-At One Smile Dental Care, we believe that cosmetic dentistry is a blend of dental science and artistic design. We customize every treatment to match your facial shape, skin tone, and individual style, ensuring results that look stunning yet completely natural.
+### Tooth colour
 
-Our clinic is at 5/437, near Dayal Paradise, Vikas Khand, Gomti Nagar, Lucknow. Read about [our dentist and clinic](/about/), compare [veneers](/treatments/veneers/) and [teeth whitening](/treatments/teeth-whitening/), or explore a coordinated [smile makeover](/treatments/smile-makeover/). [Contact us](/contact/) to discuss which options suit your goals.
+[Teeth whitening](/treatments/teeth-whitening/) can lighten natural teeth. Existing crowns, fillings and veneers may look different from the surrounding teeth afterwards.
 
-## Our Core Cosmetic Treatments:
+### A chipped edge or a gap
 
-### 1. Composite Bonding
-We use high-quality composite resins to repair minor chips, cracks, or gaps in your teeth. The resin is sculpted directly onto the tooth and hardened, matching the color of your natural enamel perfectly.
+Ask about bonding with tooth-coloured resin or [porcelain and composite veneers](/treatments/veneers/). Ask how much enamel would be removed and whether the change is reversible.
 
-### 2. Tooth Reshaping & Contouring
-Gently smoothing minor imperfections or uneven edges on your teeth to create a more balanced, harmonious smile line.
+### Several changes together
 
-### 3. Veneers & Whitening
-Our premier treatments for dramatic brightness and symmetry.
+If you are considering more than one procedure, a [smile makeover consultation](/treatments/smile-makeover/) can help you plan the sequence and timing.
+
+For more detail, see the [NHS guide to whitening](https://www.nhs.uk/tests-and-treatments/teeth-whitening/) and the [American Dental Association guide to veneers](https://www.mouthhealthy.org/all-topics-a-z/veneers).

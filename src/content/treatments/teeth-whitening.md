@@ -1,40 +1,30 @@
 ---
 title: "Professional Teeth Whitening"
 seoTitle: "Teeth Whitening in Gomti Nagar, Lucknow | One Smile"
-description: "Brighten your smile by up to 8 shades in a single session with safe, professional laser teeth whitening at One Smile Dental Care."
+description: "Explore professional teeth whitening in Gomti Nagar, Lucknow. Ask One Smile Dental Care about suitability, sensitivity and the results you can expect."
 image: "../../assets/treatments/teeth-whitening.jpg"
-summary: "Get a dramatically brighter smile safely and quickly. Our professional in-office laser whitening removes deep stains and discoloration."
+summary: "Learn what whitening can change, how the visit works and what to ask about sensitivity."
 order: 13
-benefits:
-  - "Brightens teeth by up to 8 shades in less than an hour"
-  - "Safe, clinically supervised procedure that protects enamel and gums"
-  - "Eliminates deep stains from coffee, tea, smoking, and aging"
-  - "Results are immediate and long-lasting with proper care"
-  - "Significantly safer and more effective than over-the-counter kits"
 faqs:
-  - question: "Is professional teeth whitening safe for enamel?"
-    answer: "Yes, absolutely. Under professional supervision, the whitening gel is carefully formulated not to erode or damage your tooth enamel. We also apply gum protection barriers before the procedure."
-  - question: "Will whitening cause tooth sensitivity?"
-    answer: "Some temporary sensitivity to hot or cold is normal for 24-48 hours after treatment. We use advanced, low-sensitivity gels and apply a desensitizing agent post-treatment to minimize discomfort."
-  - question: "How long do teeth whitening results last?"
-    answer: "Results typically last 1 to 2 years, depending on your diet and lifestyle. Limiting teeth-staining foods (coffee, tea, red wine) and avoiding tobacco will extend the brightness."
-treatmentTime: "45 to 60 minutes"
+  - question: "Can whitening change the shade of a crown?"
+    answer: "Whitening lightens natural teeth. It will not lighten a crown. Ask your dentist how the difference in colour might look."
+  - question: "Will my teeth feel sensitive?"
+    answer: "Temporary sensitivity is possible. Tell your dentist about existing sensitivity before treatment and ask what to do if it bothers you afterwards."
+  - question: "How many shades lighter will my teeth be?"
+    answer: "The result varies. Ask your dentist to discuss your starting shade and the change you can reasonably expect."
+treatmentTime: "Depends on the whitening method"
 relatedTreatments:
   - "cosmetic-dentistry"
   - "veneers"
   - "smile-makeover"
 ---
 
-## Professional Teeth Whitening Treatments
+## Before choosing whitening
 
-A bright, white smile is associated with youth, health, and vitality. Over time, factors like diet (coffee, tea, soda, wine), tobacco use, certain medications, and natural aging can cause teeth to lose their luster and become yellow or stained.
+Discuss what you want to change about the colour of your teeth. At a visit to One Smile Dental Care in Gomti Nagar, ask the dentist to check your teeth and gums and discuss whether whitening is suitable.
 
-At One Smile Dental Care, we offer professional **teeth whitening** treatments that safely and quickly lift stains, giving you a sparkling, confident smile in just a single appointment.
+## What to ask at your visit
 
-## Why Professional Whitening Over Store-Bought Kits?
+Ask how long the appointment takes, whether there are steps to complete at home and how existing dental work may affect the result. For changes to shape as well as shade, explore [cosmetic dentistry](/treatments/cosmetic-dentistry/).
 
-While drugstore whitening strips and toothpaste seem convenient, they often yield uneven results and can cause gum irritation or enamel damage due to ill-fitting trays and abrasive chemicals.
-
-- **Fast & Powerful:** In-office laser whitening uses high-concentration whitening gels activated by a specialized light to deliver dramatic results in just one hour.
-- **Customized & Even:** We customize the application to ensure even shade coverage across all teeth.
-- **Gum Protection:** We isolate your lips and gums with special barriers so the whitening agent only touches your teeth, preventing chemical burns.
+Read the [NHS guide to teeth whitening](https://www.nhs.uk/tests-and-treatments/teeth-whitening/) for more on treatment and possible side effects.

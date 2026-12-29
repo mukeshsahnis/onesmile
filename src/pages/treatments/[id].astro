@@ -28,8 +28,16 @@ const relatedBlogPosts = allBlogPosts.filter(post =>
   (post.data.relatedTreatments || []).includes(entry.id)
 );
 
-// Dynamic FAQ Schema Markup
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: entry.data.title,
+  description: entry.data.description,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  provider: { '@id': new URL('/#dentist', Astro.site).href },
+  areaServed: 'Gomti Nagar, Lucknow',
+};
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -49,37 +57,31 @@ const faqSchema = {
   description={entry.data.description}
   image={entry.data.image}
 >
-  {/* Inject FAQ Schema for Rich Snippets */}
+  <script type="application/ld+json" set:html={JSON.stringify(service)} />
   {entry.data.faqs && entry.data.faqs.length > 0 && (
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   )}
 
   <article class="bg-stone-50 min-h-screen">
-    <nav class="bg-white border-b border-stone-200 py-8 animate-[fadeIn_0.5s_ease_forwards]" aria-label="Breadcrumb">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-2">
-        <ol class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-500">
-          <li>
-            <a href={base} class="hover:text-teal-600 transition-colors">Home</a>
-          </li>
-          <li class="flex items-center gap-2 text-stone-400">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-            </svg>
-            <a href={`${base}treatments/`} class="hover:text-teal-600 transition-colors">Treatments</a>
-          </li>
-          <li class="flex items-center gap-2 text-stone-400">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-            </svg>
-            <span class="text-teal-600 truncate max-w-[200px] sm:max-w-xs">{entry.data.title}</span>
-          </li>
-        </ol>
-        <h1 class="text-3xl font-extrabold text-stone-900 mt-2 leading-tight">{entry.data.title}</h1>
-        <p class="text-sm text-stone-500 max-w-3xl mt-1 leading-relaxed">{entry.data.summary}</p>
+    <header class="bg-white border-b border-stone-200 py-8">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-600">
+          <a href={base} class="hover:underline">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href={`${base}treatments/`} class="hover:underline">Treatments</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page" class="text-teal-700">{entry.data.title}</span>
+        </nav>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-stone-900 mt-4 leading-tight">{entry.data.title} in Gomti Nagar, Lucknow</h1>
+        <p class="text-base text-stone-600 max-w-3xl mt-3 leading-relaxed">{entry.data.summary}</p>
+        <div class="grid grid-cols-[1fr_auto] sm:flex items-center gap-3 mt-5">
+          <a href={`${base}contact/#contact-form`} class="btn px-3 bg-teal-700 border-teal-700 text-white hover:bg-teal-800">{entry.id === 'maxillofacial-trauma' ? 'Request follow-up' : 'Request a visit'}</a>
+          <a href="tel:+918400021200" class="AhrefsAnalytics-event-phone_click btn btn-outline text-teal-800 hover:bg-teal-800 hover:text-white">Call clinic</a>
+        </div>
       </div>
-    </nav>
+    </header>
 
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
 
         {/* Main Content Area */}
@@ -89,13 +91,14 @@ const faqSchema = {
           <div class="aspect-video w-full rounded-2xl overflow-hidden bg-stone-200 shadow-lg border border-stone-200">
             <Image
               src={entry.data.image}
-              alt={`Clinical details for ${entry.data.title}`} loading="eager"
+              alt="" priority
               class="w-full h-full object-cover"
- sizes="(max-width: 768px) 100vw, 50vw" format="webp" widths={[160, 480, 960, 1440]} />
+              sizes="(min-width: 1024px) 624px, (min-width: 768px) calc(100vw - 4rem), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
+              format="webp" widths={[320, 480, 640, 768, 960, 1280, 1440]} />
           </div>
 
           {/* Markdown Content */}
-          <div class="prose prose-stone max-w-none prose-headings:text-stone-900 prose-p:text-stone-700 prose-strong:text-stone-900 leading-relaxed">
+          <div class="treatment-copy text-stone-700 leading-relaxed">
             <Content />
           </div>
 
@@ -105,15 +108,14 @@ const faqSchema = {
               <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mb-6">Frequently Asked Questions</h2>
               <div class="flex flex-col gap-3">
                 {entry.data.faqs.map((faq, idx) => (
-                  <div class="collapse collapse-plus bg-white border border-stone-200 rounded-xl">
-                    <input type="radio" name="faq-accordion" checked={idx === 0 ? "checked" : undefined} />
-                    <div class="collapse-title text-base font-bold text-stone-900 pr-12">
+                  <details class="collapse collapse-plus bg-white border border-stone-200 rounded-xl" open={idx === 0}>
+                    <summary class="collapse-title text-base font-bold text-stone-900 pr-12">
                       {faq.question}
-                    </div>
+                    </summary>
                     <div class="collapse-content text-sm text-stone-600 leading-relaxed">
                       <p>{faq.answer}</p>
                     </div>
-                  </div>
+                  </details>
                 ))}
               </div>
             </div>
@@ -122,12 +124,30 @@ const faqSchema = {
         </div>
 
         {/* Sidebar Info Area */}
-        <div class="lg:col-span-4 flex flex-col gap-8">
-
+        <aside class="lg:col-span-4 flex flex-col gap-8">
+          <div class="bg-stone-900 text-white rounded-2xl p-6 shadow-sm flex flex-col gap-4">
+            <h2 class="text-xl text-teal-200">Plan your visit</h2>
+            {entry.data.treatmentTime && (
+              <div>
+                <p class="text-xs text-stone-300 mb-1">Estimated treatment time</p>
+                <p class="font-semibold">{entry.data.treatmentTime}</p>
+              </div>
+            )}
+            <p class="text-sm leading-relaxed">One Smile Dental Care, 5/437, Vikas Khand, near Dayal Paradise, Gomti Nagar, Lucknow</p>
+            <a href={`${base}contact/`} class="text-sm font-semibold text-teal-200 underline underline-offset-4">Clinic hours and directions</a>
+            <a
+              href={`https://wa.me/918400021200?text=Hello%20One%20Smile%20Dental%20Care,%20I%20am%20interested%20in%20learning%20more%20about%20${encodeURIComponent(entry.data.title)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="AhrefsAnalytics-event-treatment_enquiry btn bg-teal-700 hover:bg-teal-800 text-white border-0 w-full"
+            >
+              Inquire via WhatsApp
+            </a>
+          </div>
           {/* Treatment Benefits */}
           {entry.data.benefits && entry.data.benefits.length > 0 && (
             <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
-              <h3 class="font-bold text-stone-900 text-lg mb-4 border-b border-stone-100 pb-2">Key Benefits</h3>
+              <h2 class="font-bold text-stone-900 text-lg mb-4 border-b border-stone-100 pb-2">Key Benefits</h2>
               <ul class="flex flex-col gap-3">
                 {entry.data.benefits.map(benefit => (
                   <li class="flex items-start gap-3 text-sm text-stone-700 leading-relaxed">
@@ -141,37 +161,17 @@ const faqSchema = {
             </div>
           )}
 
-          {/* Treatment metadata */}
-          {entry.data.treatmentTime && (
-            <div class="bg-stone-900 text-white rounded-2xl p-6 shadow-sm flex flex-col gap-4">
-              <h3 class="font-bold text-teal-400 text-sm uppercase tracking-wider">Treatment Info</h3>
-              <div class="flex flex-col gap-2">
-                <span class="text-xs text-stone-400">Estimated Duration:</span>
-                <span class="text-base font-bold text-stone-100">{entry.data.treatmentTime}</span>
-              </div>
-              <div class="divider border-stone-800 my-1"></div>
-              <a
-                href={`https://wa.me/918400021200?text=Hello%20One%20Smile%20Dental%20Care,%20I%20am%20interested%20in%20learning%20more%20about%20${encodeURIComponent(entry.data.title)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary text-white w-full text-center"
-              >
-                Inquire via WhatsApp
-              </a>
-            </div>
-          )}
-
           {/* Related Blog Posts */}
           {relatedBlogPosts.length > 0 && (
             <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
-              <h3 class="font-bold text-stone-900 text-lg mb-4 border-b border-stone-100 pb-2">Related Articles</h3>
+              <h2 class="font-bold text-stone-900 text-lg mb-4 border-b border-stone-100 pb-2">Related Articles</h2>
               <div class="flex flex-col gap-4">
                 {relatedBlogPosts.map(post => (
-                  <a href={`${base}blog/${post.id}/`} class="group flex flex-col gap-1.5 focus:outline-none">
-                    <h4 class="text-sm font-bold text-stone-900 group-hover:text-teal-600 transition-colors leading-snug">
+                  <a href={`${base}blog/${post.id}/`} class="group flex flex-col gap-1.5">
+                    <h3 class="text-sm font-bold text-stone-900 group-hover:text-teal-600 transition-colors leading-snug">
                       {post.data.title}
-                    </h4>
-                    <span class="text-xs text-stone-400 font-medium">
+                    </h3>
+                    <span class="text-xs text-stone-600 font-medium">
                       Published {new Date(post.data.pubDate).toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'})}
                     </span>
                   </a>
@@ -183,22 +183,22 @@ const faqSchema = {
           {/* Related Treatments */}
           {relatedTreatments.length > 0 && (
             <div class="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm">
-              <h3 class="font-bold text-stone-900 text-lg mb-4 border-b border-stone-100 pb-2">Related Treatments</h3>
+              <h2 class="font-bold text-stone-900 text-lg mb-4 border-b border-stone-100 pb-2">Related Treatments</h2>
               <div class="flex flex-col gap-4">
                 {relatedTreatments.map(relTreatment => (
-                  <a href={`${base}treatments/${relTreatment.id}/`} class="group flex items-center gap-3 focus:outline-none">
+                  <a href={`${base}treatments/${relTreatment.id}/`} class="group flex items-center gap-3">
                     <div class="w-12 h-12 rounded-lg overflow-hidden bg-stone-100 shrink-0">
                       <Image
                         src={relTreatment.data.image}
-                        alt={relTreatment.data.title} sizes="48px"
+                        alt="" sizes="48px"
                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                       format="webp" widths={[160, 480, 960, 1440]} />
+                        format="webp" widths={[48, 96, 144]} />
                     </div>
                     <div class="flex flex-col">
-                      <h4 class="text-sm font-bold text-stone-900 group-hover:text-teal-600 transition-colors leading-tight">
+                      <h3 class="text-sm font-bold text-stone-900 group-hover:text-teal-600 transition-colors leading-tight">
                         {relTreatment.data.title}
-                      </h4>
-                      <span class="text-xs text-stone-500 line-clamp-1 mt-0.5">
+                      </h3>
+                      <span class="text-xs text-stone-600 line-clamp-1 mt-0.5">
                         {relTreatment.data.summary}
                       </span>
                     </div>
@@ -208,9 +208,20 @@ const faqSchema = {
             </div>
           )}
 
-        </div>
+        </aside>
 
       </div>
     </div>
   </article>
 </Layout>
+
+<style>
+  .treatment-copy :global(* + *) { margin-top: 1rem; }
+  .treatment-copy :global(h2) { font-size: 1.5rem; line-height: 1.25; color: var(--color-stone-900); }
+  .treatment-copy :global(h2:not(:first-child)) { margin-top: 2rem; }
+  .treatment-copy :global(h3) { font-size: 1.125rem; color: var(--color-stone-900); }
+  .treatment-copy :global(ul) { list-style: disc; padding-left: 1.25rem; }
+  .treatment-copy :global(ol) { list-style: decimal; padding-left: 1.25rem; }
+  .treatment-copy :global(li + li) { margin-top: 0.5rem; }
+  .treatment-copy :global(a) { color: var(--color-teal-800); text-decoration: underline; text-underline-offset: 0.2em; }
+</style>

@@ -1,9 +1,9 @@
 ---
-title: "Gentle Tooth Extractions"
+title: "Tooth Extraction"
 seoTitle: "Tooth Extraction in Gomti Nagar, Lucknow | One Smile"
-description: "Experience safe, pain-free tooth extractions and wisdom teeth removal at One Smile Dental Care. Providing maximum comfort and careful post-op guidance."
+description: "Discuss tooth extraction and wisdom tooth removal at One Smile Dental Care in Gomti Nagar, Lucknow. Learn what to ask about recovery and follow-up."
 image: "../../assets/treatments/tooth-extraction.jpg"
-summary: "Safe removal of severely damaged, decayed, or crowded teeth, including wisdom teeth. We prioritize your comfort and quick healing."
+summary: "Find out when a dentist may discuss tooth removal and what to ask about recovery."
 order: 7
 benefits:
   - "Stops infection from spreading to other teeth or into the bloodstream"

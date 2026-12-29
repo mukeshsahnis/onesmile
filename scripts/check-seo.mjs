@@ -7,6 +7,9 @@ const readPage = (path) => readFile(new URL(`../dist${path}index.html`, import.m
 const sitemap = await readFile(new URL('../dist/sitemap-0.xml', import.meta.url), 'utf8');
 const pages = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
 assert.ok(pages.length > 0, 'Sitemap must contain pages');
+const treatments = pages.filter(url => /^\/treatments\/[^/]+\/$/.test(new URL(url).pathname));
+const treatmentTitles = new Set();
+const treatmentDescriptions = new Set();
 
 for (const [source, destination] of Object.entries(legacyRedirects)) {
   const html = await readPage(source);
@@ -22,6 +25,22 @@ for (const url of pages) {
   assert.equal(parsed.origin, site, `${url}: incorrect origin`);
   assert.ok(parsed.pathname.endsWith('/'), `${url}: missing trailing slash`);
   const html = await readPage(parsed.pathname);
+  const preload = html.match(/<link\b[^>]*imagesrcset="\/_astro\/banner\.[^>]+>/g) ?? [];
+  assert.equal(preload.length, parsed.pathname === '/' ? 1 : 0, `${url}: unexpected banner preloads`);
+  if (parsed.pathname === '/') {
+    assert.match(preload[0], /rel="preload" as="image" type="image\/avif"/);
+    const source = html.match(/<source\b[^>]*srcset="\/_astro\/banner\.[^>]+>/)?.[0];
+    assert.ok(source, 'Missing mobile hero source');
+    for (const attr of ['media', 'srcset', 'sizes']) {
+      const value = source.match(new RegExp(` ${attr}="([^"]+)"`))?.[1];
+      const key = attr === 'media' ? attr : 'image' + attr;
+      assert.ok(value && preload[0].includes(`${key}="${value}"`), `Hero preload mismatch for ${attr}`);
+    }
+    const variants = [...source.matchAll(/(\/_astro\/banner\.[^" ,]+\.avif) \d+w/g)];
+    assert.ok(variants.length > 1, 'Missing responsive portrait variants');
+    for (const [, asset] of variants) await stat(new URL(`../dist${asset}`, import.meta.url));
+    assert.match(html, /<img\b[^>]*src="\/_astro\/banner\.[^"]+\.webp"[^>]*fetchpriority="high"/);
+  }
   assert.ok(!/fonts\.(?:googleapis|gstatic)\.com/.test(html), `${url}: external Google Fonts dependency returned`);
   for (const [logo] of html.matchAll(/<img\b[^>]*alt="One Smile Dental Care(?: Logo)?"[^>]*>/g)) {
     assert.match(logo, /sizes="98px"/, `${url}: logo sizes must match its 48px-high display size`);
@@ -32,6 +51,30 @@ for (const url of pages) {
   assert.ok(!/http-equiv="refresh"/i.test(html), `${url}: sitemap page redirects`);
   assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1, `${url}: expected one H1`);
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
+  if (parsed.pathname === '/treatments/') {
+    const directory = schemas.find(schema => schema['@type'] === 'ItemList');
+    assert.equal(directory?.url, url);
+    const items = directory.itemListElement;
+    assert.deepEqual(items.map(item => item.url).sort(), [...treatments].sort(), 'Treatment directory must match sitemap');
+    for (const [index, item] of items.entries()) {
+      assert.equal(item.position, index + 1);
+      assert.ok(html.includes(`href="${new URL(item.url).pathname}"`), `Missing treatment link: ${item.url}`);
+    }
+  }
+  if (treatments.includes(url)) {
+    const service = schemas.find(schema => schema['@type'] === 'Service');
+    assert.equal(service?.url, url, `${url}: incorrect service URL`);
+    assert.equal(service.provider['@id'], site + '/#dentist');
+    const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(title && !treatmentTitles.has(title), `${url}: missing or duplicate title`);
+    assert.ok(description && !treatmentDescriptions.has(description), `${url}: missing or duplicate description`);
+    treatmentTitles.add(title);
+    treatmentDescriptions.add(description);
+    assert.match(html, /href="\/contact\/#contact-form"/);
+    const questions = schemas.find(schema => schema['@type'] === 'FAQPage')?.mainEntity ?? [];
+    assert.equal(questions.length, (html.match(/<summary\b/g) ?? []).length, `${url}: FAQ count differs from markup`);
+  }
   if (parsed.pathname !== '/') {
     const breadcrumbs = schemas.find(schema => schema['@type'] === 'BreadcrumbList');
     assert.ok(breadcrumbs, `${url}: missing breadcrumb schema`);
@@ -54,11 +97,15 @@ for (const url of pages) {
     }
   }
   // Catch broken links and obsolete aliases in generated content, including Markdown.
-  for (const [, href] of html.matchAll(/href="([^"#]+)"/g)) {
+  for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
     const target = new URL(href.replaceAll('&amp;', '&'), url);
     if (target.origin !== site || !target.pathname.endsWith('/')) continue;
     assert.ok(!Object.hasOwn(legacyRedirects, target.pathname), `${url}: links to old URL ${href}`);
-    await readPage(target.pathname);
+    const destination = await readPage(target.pathname);
+    if (target.hash) {
+      const id = decodeURIComponent(target.hash.slice(1));
+      assert.ok(destination.includes(`id="${id}"`), `${url}: missing anchor destination ${href}`);
+    }
   }
 }
 
@@ -83,5 +130,9 @@ assert.ok(fonts.length >= 2, 'Expected local WOFF2 font references');
 for (const [, font] of fonts) {
   await stat(new URL(`../dist${font}`, import.meta.url));
 }
+const headingFont = fonts.find(([, url]) => url.includes('/outfit-latin-wght-normal.'))?.[1];
+assert.ok(headingFont, 'Missing Latin heading font');
+const home = await readPage('/');
+assert.ok(home.includes(`href="${headingFont}" crossorigin="anonymous"`), 'Heading preload must reuse the CSS font');
 
 console.log(`SEO checks passed: ${Object.keys(legacyRedirects).length} redirects and ${pages.length} canonical pages.`);

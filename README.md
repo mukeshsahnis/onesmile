@@ -118,9 +118,11 @@ This project is proprietary and built specifically for One Smile Dental Care. Al
 
 Website photos are imported from `src/assets/` and rendered with Astro's native
 `Image` component from `astro:assets`. Astro generates responsive WebP variants,
-dimensions and `srcset` during the normal build. Hero images explicitly use eager
-loading; other images use Astro's lazy-loading default. No custom component,
-image-generation script or manifest is required.
+dimensions and `srcset` during the normal build. On tall screens the homepage
+also offers a centered portrait AVIF from `getImage()`. The preload and
+`<source>` share the same media query, sizes and candidates so the browser
+can reuse a single download. Other screens use the WebP fallback. Homepage,
+treatment and article heroes use Astro's `priority` option.
 
 Treatment and blog frontmatter uses relative paths such as
 `image: "../../assets/treatments/veneers.jpg"`. The content schemas use Astro's
@@ -144,9 +146,10 @@ now match the listing's place coordinates (26.842879, 80.9941769).
 
 Before expanding clinical treatment guidance, have the dentist confirm the
 content and any costs, qualifications or review dates. Do not label unreviewed
-content as clinically reviewed. Conversion tracking still requires choosing
-and configuring the destination analytics/conversion actions; button clicks
-must not be reported as completed appointments.
+content as clinically reviewed. Ahrefs custom events measure contact intent.
+Keep clicks and form submissions separate from confirmed appointments and
+avoid adding the automatic outbound click count to custom clicks. Run
+`npm run check:enquiries` after building to check event tags and the form.
 
 ## Automatic Google reviews
 
@@ -162,7 +165,8 @@ Outfit and Plus Jakarta Sans are self-hosted using the licensed
 `@fontsource-variable` packages. Their CSS is bundled into the site stylesheet;
 WOFF2 files are emitted as fingerprinted `/_astro/` assets. `font-display: swap`
 keeps fallback text visible while fonts load, and unicode ranges limit downloads
-to the subsets a page uses. The font licenses are included in `public/fonts/`.
+to the subsets a page uses. Only the Latin heading font is preloaded, using
+the same asset URL as the stylesheet. The font licenses are in `public/fonts/`.
 Do not reintroduce the external Google Fonts stylesheet.
 
 Header and footer logos render at approximately 98 × 48 CSS pixels. Their `sizes`

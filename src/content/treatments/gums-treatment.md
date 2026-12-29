@@ -1,9 +1,9 @@
 ---
-title: "Gum Disease Treatment (Periodontics)"
+title: "Gum Disease Treatment"
 seoTitle: "Gum Treatment in Gomti Nagar, Lucknow | One Smile"
-description: "Stop bleeding gums, bad breath, and loose teeth with advanced gum treatment at One Smile Dental Care. Providing deep cleaning, scaling, and root planing."
+description: "Ask about bleeding gums, deep cleaning and gum treatment at One Smile Dental Care in Gomti Nagar, Lucknow. See what scaling and root planing involve."
 image: "../../assets/treatments/gum-treatment.jpg"
-summary: "Treat bleeding gums, bad breath, and recession. Deep cleaning (scaling and root planing) restores health to the tissues that support your teeth."
+summary: "Learn about bleeding gums, gum disease and the difference between routine and deep cleaning."
 order: 6
 benefits:
   - "Stops bleeding gums when brushing or flossing"

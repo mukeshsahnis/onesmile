@@ -1,117 +1,97 @@
 ---
 import { Image } from 'astro:assets';
-
-import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
 
+const base = import.meta.env.BASE_URL;
 const treatments = await getCollection('treatments');
-const sortedTreatments = treatments.sort((a, b) => a.data.order - b.data.order);
-const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const groups = [
+  { id: 'routine-care', name: 'Check-ups and family care', ids: ['preventive-care', 'kids-dentistry', 'gums-treatment'] },
+  { id: 'tooth-care', name: 'Tooth pain and injuries', ids: ['root-canal-treatment', 'extraction', 'maxillofacial-trauma'] },
+  { id: 'restoration', name: 'Damaged or missing teeth', ids: ['dental-implant', 'crown-and-bridges', 'dentures'] },
+  { id: 'smile', name: 'Alignment and appearance', ids: ['braces-and-aligners', 'cosmetic-dentistry', 'smile-makeover', 'teeth-whitening', 'veneers'] },
+].map(group => ({
+  ...group,
+  entries: group.ids.map(id => {
+    const entry = treatments.find(treatment => treatment.id === id);
+    if (!entry) throw new Error(`Unknown treatment in directory: ${id}`);
+    return entry;
+  }),
+}));
 
-// TreatmentList Schema for Local SEO
+const directory = groups.flatMap(group => group.entries);
+if (directory.length !== treatments.length || new Set(directory).size !== treatments.length) {
+  throw new Error('Include every treatment exactly once in the directory.');
+}
+
+// The shared layout already describes the clinic. This list describes the linked pages.
 const schema = {
-  "@context": "https://schema.org",
-  "@type": "Dentist",
-  "@id": "https://onesmiledentalcare.com/#dentist",
-  "name": "One Smile Dental Care",
-  "image": "https://onesmiledentalcare.com/treatments/treating-patient.jpg",
-  "url": "https://onesmiledentalcare.com/treatments/",
-  "telephone": "+918400021200",
-  "email": "onesmiledentalcare@gmail.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "5/437, near Dayal Paradise, Vikas Khand, Gomti Nagar",
-    "addressLocality": "Lucknow",
-    "addressRegion": "Uttar Pradesh",
-    "postalCode": "226010",
-    "addressCountry": "IN"
-  },
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Dental Treatments Offered",
-    "itemListElement": sortedTreatments.map((treatment, idx) => ({
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "Service",
-        "name": treatment.data.title,
-        "description": treatment.data.description
-      },
-      "position": idx + 1
-    }))
-  }
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Dental treatments in Gomti Nagar, Lucknow',
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  itemListElement: directory.map((entry, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: entry.data.title,
+    url: new URL(`${base}treatments/${entry.id}/`, Astro.site).href,
+  })),
 };
 ---
 
 <Layout breadcrumbs={[{ name: "Treatments", path: "/treatments/" }]}
-  title="Dental Treatments in Gomti Nagar | One Smile Dental Care"
-  description="Explore our full list of 14 premium dental treatments including Dental Implants, Root Canal Treatments, Clear Aligners, Teeth Whitening, and Gum Treatments."
+  title="Dental Treatments in Gomti Nagar, Lucknow | One Smile"
+  description="Explore check-ups, root canals, dental implants, braces and cosmetic dentistry at One Smile Dental Care in Gomti Nagar, Lucknow. Compare options and plan a visit."
 >
-  {/* JSON-LD Structured Data */}
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-
-  <nav class="bg-white border-b border-stone-200 py-8" aria-label="Breadcrumb">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-2">
-      <ol class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-500">
-        <li>
-          <a href={base} class="hover:text-teal-600 transition-colors">Home</a>
-        </li>
-        <li class="flex items-center gap-2 text-stone-400">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
-          </svg>
-          <span class="text-teal-600">Treatments</span>
-        </li>
-      </ol>
-      <h1 class="text-3xl font-extrabold text-stone-900 mt-2">Our Dental Treatments</h1>
-    </div>
-  </nav>
-
-  <section class="py-20 bg-stone-50">
+  <header class="bg-white border-b border-stone-200 py-8 sm:py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {sortedTreatments.map(treatment => (
-          <div class="group relative flex flex-col justify-between overflow-hidden bg-white rounded-2xl border border-stone-200 shadow-sm transition-all duration-300 hover:shadow-lg hover:border-teal-500/20">
-            <div>
-              <div class="aspect-video w-full overflow-hidden bg-stone-100 relative">
-                <Image
-                  src={treatment.data.image}
-                  alt={treatment.data.title} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                 format="webp" widths={[160, 480, 960, 1440]} />
-              </div>
-              <div class="p-6">
-                <h3 class="text-xl font-bold text-stone-900 mb-2 group-hover:text-teal-600 transition-colors">
-                  <a href={`${base}treatments/${treatment.id}/`} class="focus:outline-none hover:underline">
-                    {treatment.data.title}
-                  </a>
-                </h3>
-                <p class="text-sm text-stone-600 leading-relaxed line-clamp-3 mb-4">
-                  {treatment.data.summary}
-                </p>
-
-                {treatment.data.treatmentTime && (
-                  <div class="flex items-center gap-1.5 text-xs text-stone-500 font-medium">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    Time: {treatment.data.treatmentTime}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div class="p-6 pt-0 border-t border-stone-100 mt-4">
-              <a href={`${base}treatments/${treatment.id}/`} class="inline-flex items-center gap-2 text-sm font-semibold text-teal-600 hover:text-teal-800 transition-colors group/link">
-                View Full Treatment Guide
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
-              </a>
-            </div>
-          </div>
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-600">
+        <a href={base} class="hover:underline">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" class="text-teal-700">Treatments</span>
+      </nav>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-stone-900 text-balance mt-4">Dental treatments in Gomti Nagar, Lucknow</h1>
+      <p class="max-w-2xl text-stone-600 leading-relaxed mt-3">
+        Choose a topic to compare treatments and see how many visits to plan for. If you’re unsure where to start, <a class="text-teal-800 underline underline-offset-4 font-semibold" href={`${base}contact/`}>contact our clinic near Dayal Paradise</a>.
+      </p>
+      <nav aria-label="Jump to a treatment group" class="mt-6 flex flex-wrap gap-2">
+        {groups.map(group => (
+          <a href={`#${group.id}`} class="rounded-full border border-teal-700/25 bg-teal-50 px-4 py-2.5 text-sm font-semibold text-teal-900 hover:bg-teal-100">
+            {group.name}
+          </a>
         ))}
-      </div>
+      </nav>
     </div>
-  </section>
+  </header>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 space-y-14">
+    {groups.map((group, sectionIndex) => (
+      <section id={group.id} class="scroll-mt-28">
+        <h2 class="text-2xl sm:text-3xl text-stone-900 mb-5">{group.name}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {group.entries.map((entry, index) => (
+            <a href={`${base}treatments/${entry.id}/`} class="group flex flex-col overflow-hidden bg-white rounded-2xl border border-stone-200 shadow-sm transition-shadow hover:shadow-md hover:border-teal-600 focus-visible:outline-2 focus-visible:outline-teal-700">
+              <div class="aspect-video overflow-hidden bg-stone-100">
+                <Image
+                  src={entry.data.image} alt=""
+                  class="w-full h-full object-cover"
+                  priority={sectionIndex === 0 && index === 0}
+                  sizes="(min-width: 1280px) 390px, (min-width: 1024px) calc(33.33vw - 2.33rem), (min-width: 768px) calc(50vw - 2.75rem), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
+                  format="webp" widths={[320, 480, 640, 768, 960, 1200, 1440]} />
+              </div>
+              <div class="p-6 flex flex-col grow gap-3">
+                <h3 class="text-xl text-stone-900 group-hover:text-teal-800">{entry.data.title}</h3>
+                <p class="text-sm text-stone-600 leading-relaxed">{entry.data.summary}</p>
+                <div class="flex items-center gap-3 mt-auto pt-3 border-t border-stone-100 text-sm font-semibold text-teal-800">
+                  {entry.data.treatmentTime && <span>Estimated time · {entry.data.treatmentTime}</span>}
+                  <span aria-hidden="true" class="ml-auto text-xl">→</span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
 </Layout>

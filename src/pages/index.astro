@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import bannerImage from '../assets/banners/banner.jpg';
 import doctorRadhika1Image from '../assets/doctors/doctor-radhika-1.jpg';
 import doctorInterviewImage from '../assets/social/doctor-interview.webp';
@@ -44,38 +44,55 @@ const patientPhotos = [
 
 const googleReviewData = await loadGoogleReviews();
 const googleReviews = googleReviewData?.reviews ?? [];
+
+// On tall screens object-cover discards most of the landscape photo.
+// Match its centered crop at build time and reuse the exact source set in the head.
+const portraitMedia = '(max-aspect-ratio: 3/5)';
+const portrait = await getImage({
+  src: bannerImage, width: 680, height: 1020, fit: 'cover',
+  widths: [400, 540, 680], format: 'avif', quality: 48,
+});
 ---
 
 <Layout
   title="Dentist in Gomti Nagar, Lucknow | One Smile Dental Care"
-  description="Visit One Smile Dental Care in Gomti Nagar, Lucknow for root canals, implants, braces and family dentistry with Dr. Radhika Rastogi. Book an appointment."
+  description="Visit One Smile Dental Care near Dayal Paradise in Gomti Nagar, Lucknow. Book with Dr. Radhika Rastogi by phone or WhatsApp. Open Sunday mornings."
 >
+  <link slot="preload" rel="preload" as="image" type="image/avif" media={portraitMedia}
+    imagesrcset={portrait.srcSet.attribute} imagesizes="100vw" fetchpriority="high" />
   {/* SECTION 1: HERO - One Composition, Brand First, Full-bleed */}
-  <section class="relative min-h-[90vh] flex items-end justify-center text-white overflow-hidden bg-stone-950 pb-6 sm:pb-10">
+  <section class="relative min-h-[calc(100svh-5rem)] sm:min-h-[90vh] flex items-end justify-center text-white overflow-hidden bg-stone-950 pb-6 sm:pb-10">
     {/* Full-bleed dominant background image */}
     <div class="absolute inset-0 z-0">
-      <Image
-        src={bannerImage}
-        loading="eager" fetchpriority="high" sizes="100vw"
-        alt="Smiling patient showing beautiful white teeth"
-        class="w-full h-full object-cover object-center opacity-90 scale-105 animate-[zoomOut_20s_ease-out_forwards]"
-       format="webp" widths={[160, 480, 960, 1440]} />
-      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-900/20 to-transparent z-10"></div>
+      <picture>
+        <source media={portraitMedia} type="image/avif" srcset={portrait.srcSet.attribute}
+          sizes="100vw" width="680" height="1020" />
+        <Image
+          src={bannerImage} priority sizes="100vw"
+          alt="One Smile Dental Care team at the clinic"
+          class="w-full h-full object-cover object-center opacity-90"
+          format="webp" widths={[480, 768, 960, 1440, 1600]} />
+      </picture>
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/95 via-stone-950/30 to-transparent z-10"></div>
     </div>
 
-    {/* Hero content aligned left to prevent covering doctor/team faces on the right */}
-    <div class="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 text-left flex flex-col items-start gap-4">
-      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-wider leading-[1.1] text-white max-w-2xl animate-[fadeInUp_1s_ease_forwards_0.2s] opacity-0 fill-mode-forwards">
-        <span class="block text-sm sm:text-base font-bold tracking-widest uppercase text-teal-300 mb-3">Dentist in Gomti Nagar, Lucknow</span>
-        Your comfort matters.<br />
-        <span class="text-teal-400">We aim for painless treatment.</span>
+    <div class="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-start gap-3">
+      <h1 class="text-xs sm:text-sm font-bold tracking-widest uppercase text-teal-200">
+        Dentist in Gomti Nagar, Lucknow
       </h1>
-      <div class="flex flex-wrap items-center justify-start gap-4 mt-2 animate-[fadeInUp_1s_ease_forwards_0.6s] opacity-0 fill-mode-forwards">
-        <a href="https://wa.me/918400021200" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg text-base font-bold shadow-lg shadow-teal-500/20 hover:scale-105 transition-transform duration-300">
-          Book Appointment
+      <p class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-white">
+        Your comfort matters.<br />
+        <span class="text-teal-300">We aim for painless treatment.</span>
+      </p>
+      <p class="text-sm sm:text-base font-medium leading-snug text-white">
+        Visit Dr. Radhika Rastogi near Dayal Paradise in Vikas Khand.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-2">
+        <a href="https://wa.me/918400021200" target="_blank" rel="noopener noreferrer" class="AhrefsAnalytics-event-book_appointment btn btn-primary sm:btn-lg bg-teal-700 border-teal-700 hover:bg-teal-800 text-white font-bold">
+          Book on WhatsApp
         </a>
-        <a href={`${base}treatments/`} class="btn btn-outline btn-lg text-white hover:bg-white hover:text-stone-950 border-white/60 hover:border-white transition-all duration-300">
-          Explore Treatments
+        <a href="tel:+918400021200" class="AhrefsAnalytics-event-phone_click btn btn-outline sm:btn-lg text-white border-white/80 hover:bg-white hover:text-stone-950">
+          Call Clinic
         </a>
       </div>
     </div>
@@ -141,7 +158,8 @@ const googleReviews = googleReviewData?.reviews ?? [];
               alt="Dr. Radhika Rastogi, lead dentist at One Smile Dental Care"
               class="w-full h-full object-cover"
               loading="lazy"
- sizes="(max-width: 768px) 100vw, 50vw" format="webp" widths={[160, 480, 960, 1440]} />
+              sizes="(min-width: 1280px) 474px, (min-width: 1024px) 38vw, calc(100vw - 2rem)"
+              format="webp" widths={[320, 480, 640, 768, 960, 1440]} />
             <div class="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-transparent to-transparent"></div>
             <div class="absolute bottom-6 left-6 right-6 text-white z-10">
               <div class="text-xl font-bold">Dr. Radhika Rastogi</div>
@@ -152,15 +170,19 @@ const googleReviews = googleReviewData?.reviews ?? [];
         <div class="lg:col-span-7 flex flex-col gap-6">
           <div>
             <span class="text-xs font-bold uppercase tracking-widest text-teal-600">Meet your dentist</span>
-            <h2 class="text-3xl sm:text-5xl font-extrabold text-stone-900 mt-3 leading-tight">Expert care begins with listening.</h2>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-stone-900 mt-3 leading-tight">Dr. Radhika Rastogi</h2>
           </div>
           <p class="text-lg text-stone-600 leading-relaxed">
-            Dr. Radhika Rastogi is a senior resident from AIIMS & KGMC she did her MDS in Endodontics & Aesthetics Dentistry. Owning the best dental clinic in Lucknow “ One Smile Dental Care” She makes every attempt to provide her patients with top-notch, painless multiple/single visit root canal treatment and other dental services.
+            Dr. Rastogi founded One Smile Dental Care in Gomti Nagar. She holds an MDS in Endodontics and Aesthetic Dentistry.
+            Her work focuses on <a class="font-semibold text-teal-800 underline underline-offset-4" href={`${base}treatments/root-canal-treatment/`}>root canal treatment</a> and <a class="font-semibold text-teal-800 underline underline-offset-4" href={`${base}treatments/cosmetic-dentistry/`}>cosmetic dentistry</a>.
+          </p>
+          <p class="text-lg text-stone-600 leading-relaxed">
+            If you feel nervous about a visit, let Dr. Rastogi know. You can talk through your concerns, what each option involves and how many visits to plan for.
           </p>
           <div class="max-w-md">
             <a href="https://www.instagram.com/onesmile_dentalcare/reel/DTfIbaBkTc7/" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 bg-white border border-stone-200 rounded-2xl p-3 hover:border-teal-400 hover:shadow-md transition-all">
               <div class="relative w-20 h-20 rounded-xl overflow-hidden bg-stone-200 shrink-0">
-                <Image src={doctorInterviewImage} alt="Dr. Radhika Rastogi discussing her approach to patient care" class="w-full h-full object-cover" loading="lazy" sizes="(max-width: 768px) 100vw, 50vw" format="webp" widths={[160, 480, 960, 1440]} />
+                <Image src={doctorInterviewImage} alt="Dr. Radhika Rastogi discussing her approach to patient care" class="w-full h-full object-cover" loading="lazy" sizes="80px" format="webp" widths={[80, 160, 240]} />
                 <span class="absolute inset-0 bg-stone-950/20 flex items-center justify-center" aria-hidden="true">
                   <span class="w-8 h-8 rounded-full bg-white/95 text-teal-700 flex items-center justify-center shadow"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-0.5 fill-current" viewBox="0 0 20 20"><path d="M6.5 5.5a1 1 0 011.54-.84l7 4.5a1 1 0 010 1.68l-7 4.5A1 1 0 016.5 14.5v-9z"/></svg></span>
                 </span>
@@ -173,8 +195,8 @@ const googleReviews = googleReviewData?.reviews ?? [];
             </a>
           </div>
           <div class="flex flex-wrap gap-4 pt-2">
-            <a href={`${base}about/`} class="btn btn-primary text-white">Know Your Dentist</a>
-            <a href="https://wa.me/918400021200" target="_blank" rel="noopener noreferrer" class="btn btn-outline border-stone-300">Ask a Question</a>
+            <a href={`${base}about/#dr-radhika-rastogi`} class="btn btn-primary bg-teal-700 border-teal-700 text-white">View Dentist Profile</a>
+            <a href="https://wa.me/918400021200" target="_blank" rel="noopener noreferrer" class="AhrefsAnalytics-event-whatsapp_click btn btn-outline border-stone-300">Ask a Question</a>
           </div>
         </div>
       </div>
@@ -187,8 +209,10 @@ const googleReviews = googleReviewData?.reviews ?? [];
       <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
         <div class="max-w-3xl">
           <span class="text-xs font-bold uppercase tracking-widest text-teal-600">How we can help</span>
-          <h2 class="text-3xl sm:text-5xl font-extrabold text-stone-900 mt-3">Care for the smiles that matter most.</h2>
-          <p class="text-lg text-stone-600 mt-4">Explore a focused selection of our most requested treatments. Your consultation always begins with a careful diagnosis and a plan tailored to you.</p>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-stone-900 mt-3">Dental treatments for adults and children</h2>
+          <p class="text-lg text-stone-600 mt-4">
+            Looking for a routine visit? Find out about <a class="font-semibold text-teal-800 underline underline-offset-4" href={`${base}treatments/preventive-care/`}>dental check-ups and cleaning</a> or explore <a class="font-semibold text-teal-800 underline underline-offset-4" href={`${base}treatments/kids-dentistry/`}>dental care for children</a>.
+          </p>
         </div>
         <a href={`${base}treatments/`} class="btn btn-primary btn-outline font-semibold shrink-0">Explore All Treatments</a>
       </div>
@@ -199,10 +223,11 @@ const googleReviews = googleReviewData?.reviews ?? [];
             <div class="aspect-[4/3] w-full overflow-hidden bg-stone-100">
               <Image
                 src={treatment.data.image}
-                alt={treatment.data.title} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                alt={treatment.data.title}
+                sizes="(min-width: 1280px) 286px, (min-width: 1024px) 22vw, (min-width: 640px) calc(50vw - 2.25rem), calc(100vw - 2rem)"
                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"
-               format="webp" widths={[160, 480, 960, 1440]} />
+                format="webp" widths={[320, 480, 640, 768, 960, 1200]} />
             </div>
             <div class="p-5">
               <h3 class="text-lg font-bold text-stone-900 group-hover:text-teal-600 transition-colors">{treatment.data.title}</h3>
@@ -254,7 +279,8 @@ const googleReviews = googleReviewData?.reviews ?? [];
                   alt={`One Smile patient transformation ${idx + 1}`}
                   class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                   loading="lazy"
- sizes="(max-width: 768px) 100vw, 50vw" format="webp" widths={[160, 480, 960, 1440]} />
+                  sizes="(min-width: 1280px) 390px, (min-width: 768px) calc(33.33vw - 2.3rem), (min-width: 640px) calc(50vw - 2.25rem), calc(100vw - 2rem)"
+                  format="webp" widths={[320, 480, 640, 768, 960, 1200]} />
               </div>
               <div class="p-4 bg-white border-t border-stone-100 flex items-center justify-between">
                 <span class="text-sm font-bold text-stone-800">Smile Transformation {idx + 1}</span>
@@ -544,27 +570,25 @@ const googleReviews = googleReviewData?.reviews ?? [];
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div class="flex flex-col gap-6">
-          <span class="text-xs font-bold uppercase tracking-widest text-teal-600 font-mono">Location & Hours</span>
-          <h2 class="text-3xl sm:text-5xl font-extrabold text-stone-900">Your Dentist in Gomti Nagar, Lucknow</h2>
+          <span class="text-xs font-bold uppercase tracking-widest text-teal-700">Location & Hours</span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-stone-900">Visit our clinic in Vikas Khand</h2>
           <p class="text-lg text-stone-600 leading-relaxed">
-            One Smile Dental Care is a dental clinic in Vikas Khand, Gomti Nagar, near Dayal Paradise. Patients come to us from across Gomti Nagar, including Vibhuti Khand, Viram Khand, Vinay Khand and Gomti Nagar Extension, as well as Patrakarpuram, Indira Nagar, Chinhat and the rest of Lucknow.
-          </p>
-          <p class="text-lg text-stone-600 leading-relaxed">
-            From routine check-ups and cleanings to painless root canal treatment, dental implants, braces and smile makeovers, Dr. Radhika Rastogi and the team provide complete dental care under one roof. Our doors are open Tuesday through Sunday.
+            Need an evening or weekend appointment? We’re open until 8 pm Tuesday through Saturday and from 10 am to 1 pm on Sundays.
+            Call or <a class="font-semibold text-teal-800 underline underline-offset-4" href={`${base}contact/#contact-form`}>request an appointment online</a> to check availability.
           </p>
           <div class="flex flex-col gap-4 text-stone-700 border-l-2 border-teal-500 pl-6 my-4">
             <div>
-              <h4 class="font-bold text-stone-950">Clinic Address</h4>
+              <h3 class="font-bold text-stone-950">Clinic address</h3>
               <p class="text-sm mt-1 font-semibold text-stone-800">
                 5/437, near Dayal Paradise, Vikas Khand, Gomti Nagar,<br />
                 Lucknow, Uttar Pradesh 226010
               </p>
             </div>
             <div>
-              <h4 class="font-bold text-stone-950">Operating Hours</h4>
-              <p class="text-sm mt-1">Tuesday - Saturday: 10:00AM - 02:00PM, 5:00PM - 08:00PM</p>
-              <p class="text-sm">Sunday: 10:00AM - 01:00PM</p>
-              <p class="text-sm text-red-500 font-semibold mt-0.5">Monday: Closed</p>
+              <h3 class="font-bold text-stone-950">Opening hours</h3>
+              <p class="text-sm mt-1">Tuesday to Saturday · 10 am – 2 pm and 5 pm – 8 pm</p>
+              <p class="text-sm">Sunday · 10 am – 1 pm</p>
+              <p class="text-sm text-red-500 font-semibold mt-0.5">Monday · Closed</p>
             </div>
           </div>
           <div class="flex flex-wrap gap-4">
@@ -572,12 +596,12 @@ const googleReviews = googleReviewData?.reviews ?? [];
               href="https://www.google.com/maps?cid=11247058903890459605&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAMYASAF&hl=en&gl=US&source=embed"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary text-white"
+              class="AhrefsAnalytics-event-get_directions btn btn-primary text-white"
             >
               Get Directions
             </a>
-            <a href="tel:+918400021200" class="btn btn-outline text-stone-800 hover:bg-stone-200">
-              Call Clinic
+            <a href="tel:+918400021200" class="AhrefsAnalytics-event-phone_click btn btn-outline text-stone-800 hover:bg-stone-200">
+              Call +91 84000 21200
             </a>
           </div>
         </div>
@@ -599,16 +623,6 @@ const googleReviews = googleReviewData?.reviews ?? [];
 </Layout>
 
 <style>
-  /* Custom micro-animations for Hero */
-  @keyframes zoomOut {
-    from {
-      transform: scale(1.1);
-    }
-    to {
-      transform: scale(1);
-    }
-  }
-
   /* Fade in slide transition overrides for patient carousel scroll snapping */
   .carousel-item {
     scroll-snap-align: start;

@@ -1,9 +1,9 @@
 ---
 title: "Dental Crowns & Bridges"
 seoTitle: "Crowns & Bridges in Gomti Nagar, Lucknow | One Smile"
-description: "Restore damaged or missing teeth with custom-crafted dental crowns and bridges at One Smile Dental Care. Made from premium, long-lasting porcelain and ceramic."
+description: "Compare dental crowns and bridges in Gomti Nagar, Lucknow. Find out how they differ and plan a visit to One Smile Dental Care."
 image: "../../assets/treatments/crown-and-bridges.jpg"
-summary: "Protect cracked teeth and fill gaps in your smile. Our custom-designed crowns and bridges restore shape, size, and strength to your teeth."
+summary: "Compare a crown for a damaged tooth with a bridge for a gap left by a missing tooth."
 order: 2
 benefits:
   - "Strengthens and protects damaged, decayed, or fractured teeth"

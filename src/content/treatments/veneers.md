@@ -1,9 +1,9 @@
 ---
 title: "Porcelain & Composite Veneers"
 seoTitle: "Dental Veneers in Gomti Nagar, Lucknow | One Smile"
-description: "Get a flawless, Hollywood smile with custom porcelain and composite veneers at One Smile Dental Care. Correct chips, gaps, and severe stains."
+description: "Compare porcelain and composite veneers in Gomti Nagar, Lucknow. Ask One Smile Dental Care about preparation, appointment timing and maintenance."
 image: "../../assets/treatments/veneers.jpg"
-summary: "Wafer-thin, custom-made shells bonded to the front of your teeth. Correct chips, gaps, alignment issues, and severe discoloration for a perfect smile."
+summary: "Compare porcelain and composite veneers, including preparation, upkeep and the number of visits."
 order: 14
 benefits:
   - "Wafer-thin shells that look incredibly natural and lifelike"

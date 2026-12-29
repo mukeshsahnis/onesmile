@@ -1,39 +1,42 @@
 ---
-title: "Advanced Dental Implants"
+title: "Dental Implants"
 seoTitle: "Dental Implants in Gomti Nagar, Lucknow | One Smile"
-description: "Explore dental implants for missing teeth at One Smile Dental Care in Gomti Nagar, Lucknow. Book a consultation to discuss your treatment options."
+description: "Considering dental implants in Gomti Nagar, Lucknow? Explore the steps from implant placement to your final crown and plan a visit to One Smile Dental Care."
 image: "../../assets/treatments/dental-implant.jpg"
-summary: "The gold standard for replacing missing teeth. Experience permanent, durable, and natural-looking implants that restore your smile and bite."
+summary: "An implant replaces a missing tooth’s root. Treatment usually takes several months."
 order: 1
 benefits:
-  - "Provides a permanent, lifetime solution for missing teeth"
-  - "Prevents jawbone deterioration and maintains facial structure"
-  - "Feels, looks, and functions exactly like natural teeth"
-  - "Protects adjacent teeth from shifting or drilling"
-  - "Restores full chewing power and natural speech"
+  - "Can replace a missing tooth with a fixed crown"
+  - "Can support a bridge or denture"
+  - "Can improve chewing when teeth are missing"
 faqs:
-  - question: "What is a dental implant?"
-    answer: "A dental implant is a titanium post surgically positioned into the jawbone beneath your gums. Once in place, it allows your dentist to mount replacement teeth or a bridge onto them."
-  - question: "Is the dental implant procedure painful?"
-    answer: "The procedure is performed under local anesthesia, so you won't feel pain during surgery. Afterward, mild discomfort can occur, which is easily managed with prescribed over-the-counter pain medications."
-  - question: "How long do dental implants last?"
-    answer: "With proper oral hygiene and regular dental checkups, dental implants can last a lifetime. The implant post fuses permanently with your jawbone."
-treatmentTime: "3 to 6 months (includes healing time)"
+  - question: "How many appointments will I need?"
+    answer: "Plan for separate visits to assess your mouth, place the implant, check healing and fit the replacement tooth. Your dentist can explain which steps can be combined and whether you’ll need extra visits."
+  - question: "Will I have a gap while the implant heals?"
+    answer: "A temporary tooth or removable denture may be an option while you heal. Ask your dentist before treatment what you can wear, especially if the missing tooth shows when you smile."
+  - question: "Can an implant last a lifetime?"
+    answer: "An implant can last for many years, but it can also fail. The attached crown or other parts may need repair or replacement."
+  - question: "What does a dental implant estimate include?"
+    answer: "Ask whether the quote covers imaging, implant placement, the connector, the replacement tooth and follow-up visits. Ask about any additional procedures separately."
+treatmentTime: "Several months, including healing"
 relatedTreatments:
   - "crown-and-bridges"
   - "dentures"
   - "smile-makeover"
 ---
 
-## Advanced Dental Implants at One Smile Dental Care
+## How does a dental implant work?
 
-If you are suffering from missing teeth or loose dentures, **dental implants** offer the most advanced, natural-feeling, and permanent solution available. At One Smile Dental Care, we combine state-of-the-art 3D imaging with sterile clinical protocols to deliver implants that function and look exactly like your natural teeth.
+The implant is a small post, usually made of titanium, that sits in the jawbone. As the bone heals around the post, it holds the implant in place.
 
-## Why Choose Dental Implants?
+A connector called an **abutment** joins the post to a **crown**. The crown is the part you see when you smile and use when you chew. If several teeth are missing, implants can also support a [bridge](/treatments/crown-and-bridges/) or [dentures](/treatments/dentures/).
 
-Unlike traditional bridges or dentures, which sit on top of the gums, dental implants are anchored directly into your jawbone. This process, called **osseointegration**, prevents the bone loss that naturally occurs when a tooth is missing.
+## How long does treatment take?
 
-### Key Advantages:
-1. **Bone Health Protection:** The titanium implant acts as a replacement tooth root, stimulating bone growth and preserving your facial structure.
-2. **No Damage to Adjacent Teeth:** Traditional bridges require grinding down neighboring teeth. Implants do not affect your surrounding healthy teeth.
-3. **No Slipping or Click Noises:** Implants are anchored securely. You can speak, laugh, and eat your favorite foods with absolute confidence.
+For a single tooth, the longest wait is usually between placing the implant and fitting the final crown. The [Leeds Dental Institute patient guide](https://www.leedsth.nhs.uk/patients/resources/dental-implants/) gives **2 to 6 months** as a typical period for the implant to bond with the bone. The full course of treatment can take longer.
+
+1. **Assessment and planning.** Your dentist examines your gums and jawbone and reviews any X-rays or scans. If you need a [tooth extraction](/treatments/extraction/) or bone graft first, you may need extra healing time.
+2. **Placement and healing.** The dentist places the implant in the jawbone and checks how it heals at follow-up visits. The gum can feel better well before the bone is ready to support a crown.
+3. **Fitting the crown.** Once the implant is stable, the dentist takes an impression or scan to make the crown. Fitting it and checking your bite may take several visits over a few weeks.
+
+At your consultation, ask when you could expect a temporary tooth, when the final crown might be ready and what could delay it. Discuss risks such as infection or the implant failing to bond with the bone. The [FDA patient guide](https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know) explains these risks in more detail.

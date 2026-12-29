@@ -3,7 +3,7 @@ title: "Complete & Partial Dentures"
 seoTitle: "Dentures in Gomti Nagar, Lucknow | One Smile"
 description: "Explore complete, partial and implant-supported dentures at One Smile Dental Care in Gomti Nagar, Lucknow. Book a consultation with our team."
 image: "../../assets/treatments/dentures.jpg"
-summary: "Replace multiple or all missing teeth. Choose from lightweight, flexible partial dentures or secure, implant-supported complete dentures."
+summary: "Compare partial, complete and implant-supported dentures and learn about fitting visits."
 order: 12
 benefits:
   - "Replaces multiple missing teeth, restoring chewing and speaking ability"

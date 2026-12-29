@@ -1,9 +1,9 @@
 ---
-title: "Preventive Care & Cleanings"
+title: "Dental Check-ups and Cleaning"
 seoTitle: "Dental Check-ups & Cleaning in Gomti Nagar | One Smile"
-description: "Keep your teeth healthy and bright with preventive care, routine checkups, and deep scaling at One Smile Dental Care. Stop dental issues before they start."
+description: "Plan a dental check-up and cleaning in Gomti Nagar, Lucknow. See what a routine visit includes at One Smile Dental Care near Dayal Paradise."
 image: "../../assets/treatments/preventive-care.jpg"
-summary: "Prevent gum disease, cavities, and bad breath. Routine cleanings, scaling, and comprehensive exams are the foundation of lifetime oral health."
+summary: "See what a routine check-up includes and ask about cleaning and scaling."
 order: 4
 benefits:
   - "Stops plaque and tartar buildup in hard-to-reach places"

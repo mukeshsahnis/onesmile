@@ -78,7 +78,7 @@ const faqSchema = entry.data.faqs && entry.data.faqs.length > 0 ? {
   {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 
   <article class="bg-stone-50 min-h-screen">
-    <nav class="bg-white border-b border-stone-200 py-8 animate-[fadeIn_0.5s_ease_forwards]" aria-label="Breadcrumb">
+    <nav class="bg-white border-b border-stone-200 py-8" aria-label="Breadcrumb">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-2">
         <ol class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-stone-500">
           <li>
@@ -119,9 +119,10 @@ const faqSchema = entry.data.faqs && entry.data.faqs.length > 0 ? {
             <div class="aspect-video w-full rounded-2xl overflow-hidden bg-stone-200 shadow-md border border-stone-200">
               <Image
                 src={entry.data.heroImage}
-                alt={entry.data.title} loading="eager"
+                alt={entry.data.title} priority
                 class="w-full h-full object-cover"
- sizes="(max-width: 768px) 100vw, 50vw" format="webp" widths={[160, 480, 960, 1440]} />
+                sizes="(min-width: 1024px) 539px, (min-width: 896px) 832px, (min-width: 768px) calc(100vw - 4rem), (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
+                format="webp" widths={[320, 480, 640, 768, 960, 1280, 1440]} />
             </div>
           )}
 
@@ -204,7 +205,7 @@ const faqSchema = entry.data.faqs && entry.data.faqs.length > 0 ? {
               href="https://wa.me/918400021200"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary text-white w-full text-center"
+              class="AhrefsAnalytics-event-book_appointment btn btn-primary text-white w-full text-center"
             >
               Book via WhatsApp
             </a>

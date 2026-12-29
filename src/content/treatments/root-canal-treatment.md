@@ -1,40 +1,38 @@
 ---
-title: "Root Canal Treatment"
+title: "Root Canal Treatment (RCT)"
 seoTitle: "Root Canal Treatment in Gomti Nagar, Lucknow | One Smile"
-description: "Save your infected teeth with pain-free, single-sitting Root Canal Treatment (RCT) at One Smile Dental Care. Stop toothaches and preserve your natural smile."
+description: "Considering root canal treatment in Gomti Nagar, Lucknow? Learn about visits, fillings and crowns, and request a consultation at One Smile Dental Care."
 image: "../../assets/treatments/clinical-treatment.jpg"
-summary: "Save a severely decayed or infected tooth from extraction. Our modern, pain-free root canal treatment eliminates pain and repairs your natural tooth."
+summary: "Find out what happens during a root canal and how many visits you may need."
 order: 3
 benefits:
-  - "Stops severe throbbing toothaches and infection immediately"
-  - "Saves your natural tooth from extraction and shifting"
-  - "Restores normal chewing ability and temperature sensitivity"
-  - "Prevents the spread of infection to surrounding bone and tissues"
-  - "Often completed in a single, comfortable sitting"
+  - "Treats infection inside the tooth"
+  - "Can relieve pain caused by infection"
+  - "May allow you to keep the tooth"
 faqs:
-  - question: "Does a root canal hurt?"
-    answer: "No. With modern local anesthesia and rotary technology, a root canal is no more uncomfortable than getting a standard dental filling. It actually relieves the pain caused by the infected nerve."
-  - question: "How many sittings are required for RCT?"
-    answer: "In most cases, we perform root canal treatments in a single sitting. However, if the infection is severe, the dentist may recommend 2 sittings to ensure the canals are thoroughly sterilized before sealing."
-  - question: "Do I need a crown after a root canal?"
-    answer: "Yes, in almost all cases. A root canal removes the tooth's blood supply, making it brittle and prone to fracturing. A custom crown restores its strength and protects it from breaking."
-treatmentTime: "1 to 2 sessions (approx. 45-60 mins each)"
+  - question: "Can a root canal be completed in one sitting?"
+    answer: "Some cases take one visit. Others need more visits, with a temporary filling in between. Ask whether the estimate includes the final filling or crown."
+  - question: "Will I feel pain during treatment?"
+    answer: "The dentist usually numbs the area with a local anaesthetic. Tell the dentist if you feel discomfort. The area can be sore afterwards."
+  - question: "Does every treated tooth need a crown?"
+    answer: "Your dentist will check how much of the tooth remains and whether a filling or a crown would protect it better."
+  - question: "What should I ask about the cost of RCT?"
+    answer: "Ask for a breakdown covering the examination, any X-rays, the root canal procedure and the final filling or crown. Check which visits are included."
+treatmentTime: "Visit count depends on the tooth and the final restoration"
 relatedTreatments:
   - "crown-and-bridges"
   - "preventive-care"
   - "dental-implant"
 ---
 
-## Pain-Free Root Canal Treatment (RCT)
+## What happens during a root canal?
 
-A severe toothache is often a sign that decay has reached the soft inner tissue of your tooth, known as the pulp. **Root Canal Treatment (RCT)** is a highly successful procedure designed to remove this infected pulp, clean and sterilize the canals, and seal the tooth to save it from extraction.
+If a tooth hurts when you bite or stays sensitive after a hot or cold drink, a dentist can examine it to find the cause. At One Smile Dental Care, you can discuss your symptoms with [Dr. Radhika Rastogi](/about/#dr-radhika-rastogi) before deciding on treatment.
 
-At One Smile Dental Care, we utilize advanced rotary systems and digital apex locators, allowing us to perform root canals with absolute precision, speed, and maximum comfort.
+If the soft tissue inside the tooth is infected, root canal treatment may help save the tooth. The dentist numbs the area, removes the affected tissue, cleans the canals and seals them.
 
-## Warning Signs of a Pulp Infection:
-- Constant, throbbing toothache that worsens when lying down.
-- Sharp pain when biting down or chewing.
-- Lingering sensitivity to hot or cold foods and drinks.
-- Swelling or tenderness in the gums surrounding the tooth.
-- Discoloration or darkening of the affected tooth.
-- A recurring pimple-like bump on the gum (fistula).
+## Planning the final restoration
+
+A filling or [dental crown](/treatments/crown-and-bridges/) completes the repair. Before leaving the clinic, check what is in place, whether it is temporary and when you need to return.
+
+Read the [NHS overview of root canal treatment](https://www.nhs.uk/tests-and-treatments/root-canal-treatment/) for more on the procedure and recovery.

@@ -4,6 +4,7 @@ import type { ImageMetadata } from 'astro';
 import logoImage from '../assets/logos/logo.png';
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
+import headingFont from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -112,6 +113,8 @@ const dentistSchema = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <slot name="preload" />
+    <link rel="preload" as="font" type="font/woff2" href={headingFont} crossorigin="anonymous" />
     <link rel="icon" type="image/png" href={`${base}logos/logo.png`} />
     <meta name="generator" content={Astro.generator} />
 
@@ -187,7 +190,7 @@ const dentistSchema = {
               href="https://wa.me/918400021200"
               target="_blank"
               rel="noopener noreferrer"
-              class="hidden sm:inline-flex btn btn-primary text-sm font-semibold transition-transform duration-300 hover:scale-105 active:scale-95 shadow-md shadow-teal-600/10 hover:shadow-teal-600/20"
+              class="AhrefsAnalytics-event-book_appointment hidden sm:inline-flex btn btn-primary text-sm font-semibold transition-transform duration-300 hover:scale-105 active:scale-95 shadow-md shadow-teal-600/10 hover:shadow-teal-600/20"
             >
               Book Appointment
             </a>
@@ -220,7 +223,7 @@ const dentistSchema = {
                     href="https://wa.me/918400021200"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="btn btn-primary btn-sm text-white w-full text-center"
+                    class="AhrefsAnalytics-event-book_appointment btn btn-primary btn-sm text-white w-full text-center"
                   >
                     WhatsApp Book
                   </a>
@@ -233,7 +236,7 @@ const dentistSchema = {
     </header>
 
     {/* Main Content */}
-    <main class="flex-grow page-enter">
+    <main class="flex-grow">
       <slot />
     </main>
 
@@ -280,7 +283,7 @@ const dentistSchema = {
                 href={`https://wa.me/${whatsappNo.replace('+', '')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="p-2 bg-stone-800 hover:bg-teal-600 rounded-full text-stone-300 hover:text-white transition-all duration-300"
+                class="AhrefsAnalytics-event-whatsapp_click p-2 bg-stone-800 hover:bg-teal-600 rounded-full text-stone-300 hover:text-white transition-all duration-300"
                 aria-label="WhatsApp"
               >
                 <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -333,8 +336,8 @@ const dentistSchema = {
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
                 <div class="flex flex-col">
-                  <a href={`tel:${phone1.replace(/-/g, '')}`} class="hover:text-white transition-colors">{phone1}</a>
-                  <a href={`tel:${phone2.replace(/-/g, '')}`} class="hover:text-white transition-colors">{phone2}</a>
+                  <a href={`tel:${phone1.replace(/-/g, '')}`} class="AhrefsAnalytics-event-phone_click py-1.5 hover:text-white transition-colors">{phone1}</a>
+                  <a href={`tel:${phone2.replace(/-/g, '')}`} class="AhrefsAnalytics-event-phone_click py-1.5 hover:text-white transition-colors">{phone2}</a>
                 </div>
               </li>
               <li class="flex items-start gap-3">
@@ -348,7 +351,7 @@ const dentistSchema = {
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <a href={addressLink} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors leading-relaxed">
+                <a href={addressLink} target="_blank" rel="noopener noreferrer" class="AhrefsAnalytics-event-get_directions hover:text-white transition-colors leading-relaxed">
                   <span class="font-semibold text-white">One Smile Dental Care</span><br />
                   <span class="text-xs text-stone-400">5/437, near Dayal Paradise, Vikas Khand, Gomti Nagar, Lucknow 226010</span><br />
                   <span class="text-xs text-teal-400 hover:underline">View on Google Maps</span>
@@ -360,7 +363,7 @@ const dentistSchema = {
 
         <div class="divider border-stone-850"></div>
 
-        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-stone-500">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-stone-400">
           <p>© {new Date().getFullYear()} One Smile Dental Care. All rights reserved.</p>
           <div class="flex gap-4">
             <a href={`${base}reviews-privacy/`} class="hover:text-stone-300">Reviews Privacy</a>
