@@ -3,7 +3,9 @@
 @import "@fontsource-variable/outfit";
 @import "@fontsource-variable/plus-jakarta-sans";
 @plugin "daisyui" {
-  themes: onesmile, light, dark;
+  themes: false;
+  /* Tailwind also finds component names in article text and HTML attributes. */
+  exclude: avatar, breadcrumbs, filter, footer, hero, link, list, loading, progress, radio, rating, steps, swap, timeline;
 }
 
 @plugin "daisyui/theme" {
@@ -11,7 +13,7 @@
   default: true;
   prefersdark: false;
   color-scheme: "light";
-  --color-primary: #0d9488; /* Teal 600 */
+  --color-primary: var(--color-teal-700);
   --color-primary-content: #ffffff;
   --color-secondary: #0f766e; /* Teal 700 */
   --color-secondary-content: #ffffff;

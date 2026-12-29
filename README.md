@@ -131,7 +131,7 @@ ordinary file imports. Remote reviewer avatars remain regular `<img>` elements
 with explicit dimensions.
 
 Existing files in `public/` are retained as compatibility copies for historical
-image links, the favicon and social-sharing URLs. They are not the source of
+image links, structured data and social-sharing URLs. They are not the source of
 rendered photo variants. Add new website photos to `src/assets/`; add a public
 copy only when a stable external URL is needed. If replacing an existing photo,
 update its public compatibility copy too when appropriate.
@@ -165,13 +165,20 @@ Outfit and Plus Jakarta Sans are self-hosted using the licensed
 `@fontsource-variable` packages. Their CSS is bundled into the site stylesheet;
 WOFF2 files are emitted as fingerprinted `/_astro/` assets. `font-display: swap`
 keeps fallback text visible while fonts load, and unicode ranges limit downloads
-to the subsets a page uses. Only the Latin heading font is preloaded, using
-the same asset URL as the stylesheet. The font licenses are in `public/fonts/`.
+to the subsets a page uses. The Latin heading font preload uses the same URL
+as the stylesheet. On tall homepage screens the portrait hero gets preload
+priority and the stylesheet requests the font normally. Other pages keep
+the heading preload. The font licenses are in `public/fonts/`.
 Do not reintroduce the external Google Fonts stylesheet.
 
 Header and footer logos render at approximately 98 × 48 CSS pixels. Their `sizes`
 and 100/200/300/400px image candidates match that display size and common device
 pixel ratios. Update both if the logo's rendered size changes.
+Astro generates a 96px-wide PNG for the browser tab from the same logo.
+Keep the full-size public logo available for structured data.
+
+The One Smile theme excludes unused daisyUI components in `src/styles/global.css`.
+When adding a new component, check that its name is absent from `exclude`.
 
 ### Cache headers: hosting follow-up
 

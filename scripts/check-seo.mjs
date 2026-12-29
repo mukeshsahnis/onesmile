@@ -29,6 +29,10 @@ for (const url of pages) {
   assert.equal(preload.length, parsed.pathname === '/' ? 1 : 0, `${url}: unexpected banner preloads`);
   if (parsed.pathname === '/') {
     assert.match(preload[0], /rel="preload" as="image" type="image\/avif"/);
+    const portraitMedia = preload[0].match(/ media="([^"]+)"/)?.[1];
+    const fontPreload = html.match(/<link rel="preload" as="font"[^>]*>/)?.[0];
+    assert.ok(portraitMedia && fontPreload?.includes(`media="not all and ${portraitMedia}"`),
+      'The heading font and portrait hero should not be preloaded together');
     const source = html.match(/<source\b[^>]*srcset="\/_astro\/banner\.[^>]+>/)?.[0];
     assert.ok(source, 'Missing mobile hero source');
     for (const attr of ['media', 'srcset', 'sizes']) {
@@ -134,5 +138,10 @@ const headingFont = fonts.find(([, url]) => url.includes('/outfit-latin-wght-nor
 assert.ok(headingFont, 'Missing Latin heading font');
 const home = await readPage('/');
 assert.ok(home.includes(`href="${headingFont}" crossorigin="anonymous"`), 'Heading preload must reuse the CSS font');
+const icon = home.match(/<link rel="icon" type="image\/png" href="(\/_astro\/[^"]+\.png)"/)?.[1];
+assert.ok(icon, 'Expected a generated favicon instead of the full-size logo');
+const fullLogo = await stat(new URL('../dist/logos/logo.png', import.meta.url));
+assert.ok((await stat(new URL(`../dist${icon}`, import.meta.url))).size < fullLogo.size,
+  'Favicon should be smaller than the original logo');
 
 console.log(`SEO checks passed: ${Object.keys(legacyRedirects).length} redirects and ${pages.length} canonical pages.`);
