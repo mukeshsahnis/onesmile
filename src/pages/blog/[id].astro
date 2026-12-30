@@ -24,6 +24,10 @@ const relatedTreatments = await Promise.all(
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 
+const isClinicAuthor = entry.data.author === 'One Smile Dental Care';
+const isDrRadhika = entry.data.author === 'Dr. Radhika Rastogi';
+const authorPath = isDrRadhika ? `${base}about/#dr-radhika-rastogi` : `${base}about/`;
+
 // Dynamic BlogPosting Schema Markup for SEO
 const blogSchema = {
   "@context": "https://schema.org",
@@ -34,10 +38,10 @@ const blogSchema = {
   "datePublished": entry.data.pubDate.toISOString(),
   "dateModified": entry.data.updatedDate ? entry.data.updatedDate.toISOString() : entry.data.pubDate.toISOString(),
   "author": {
-    "@type": "Person",
+    "@type": isClinicAuthor ? "Organization" : "Person",
     "name": entry.data.author,
-    "jobTitle": "Dentist",
-    "url": new URL("/about/#dr-radhika-rastogi", Astro.site).href
+    "jobTitle": isDrRadhika ? "Dentist" : undefined,
+    "url": new URL(authorPath, Astro.site).href
   },
   "publisher": {
     "@type": "Organization",
@@ -84,35 +88,33 @@ const faqSchema = entry.data.faqs && entry.data.faqs.length > 0 ? {
           <li>
             <a href={base} class="hover:text-teal-600 transition-colors">Home</a>
           </li>
-          <li class="flex items-center gap-2 text-stone-400">
+          <li class="flex min-w-0 last:flex-1 items-center gap-2 text-stone-600">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
             </svg>
             <a href={`${base}blog/`} class="hover:text-teal-600 transition-colors">Blog</a>
           </li>
-          <li class="flex items-center gap-2 text-stone-400">
+          <li class="flex min-w-0 last:flex-1 items-center gap-2 text-stone-600">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
             </svg>
-            <span class="text-teal-600 truncate max-w-[200px] sm:max-w-xs">{entry.data.title}</span>
+            <span class="text-teal-700 truncate max-w-[200px] sm:max-w-xs">{entry.data.title}</span>
           </li>
         </ol>
         <h1 class="text-3xl font-extrabold text-stone-900 mt-2 leading-tight">{entry.data.title}</h1>
-        <div class="flex items-center gap-4 text-xs text-stone-500 mt-1">
-          <span>By <a href={`${base}about/#dr-radhika-rastogi`} class="text-stone-700 font-bold underline">{entry.data.author}</a></span>
-          <span>•</span>
-          <span>{new Date(entry.data.pubDate).toLocaleDateString(undefined, {month: 'short', day: 'numeric', year: 'numeric'})}</span>
-          <span>•</span>
-          <span class="text-teal-600 font-semibold">{entry.data.category}</span>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-stone-600 mt-1">
+          <span>By <a href={authorPath} class="text-stone-700 font-bold underline">{entry.data.author}</a></span>
+          <span>{new Date(entry.data.pubDate).toLocaleDateString('en-IN', {timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric'})}</span>
+          <span class="text-teal-700 font-semibold">{entry.data.category}</span>
         </div>
       </div>
     </nav>
 
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
 
         {/* Main Content */}
-        <div class="lg:col-span-8 flex flex-col gap-8">
+        <div class="lg:col-span-8 min-w-0 flex flex-col gap-8">
 
           {/* Main Visual Anchor */}
           {entry.data.heroImage && (
@@ -127,7 +129,7 @@ const faqSchema = entry.data.faqs && entry.data.faqs.length > 0 ? {
           )}
 
           {/* Rendered Article */}
-          <div class="prose prose-stone max-w-none prose-headings:text-stone-900 prose-p:text-stone-700 prose-strong:text-stone-900 leading-relaxed">
+          <div class="prose text-stone-700 leading-relaxed">
             <Content />
           </div>
 
@@ -137,15 +139,14 @@ const faqSchema = entry.data.faqs && entry.data.faqs.length > 0 ? {
               <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mb-6">Frequently Asked Questions</h2>
               <div class="flex flex-col gap-3">
                 {entry.data.faqs.map((faq, idx) => (
-                  <div class="collapse collapse-plus bg-white border border-stone-200 rounded-xl">
-                    <input type="radio" name="faq-accordion" checked={idx === 0 ? "checked" : undefined} />
-                    <div class="collapse-title text-base font-bold text-stone-900 pr-12">
+                  <details class="collapse collapse-plus bg-white border border-stone-200 rounded-xl" open={idx === 0}>
+                    <summary class="collapse-title text-base font-bold text-stone-900 pr-12">
                       {faq.question}
-                    </div>
+                    </summary>
                     <div class="collapse-content text-sm text-stone-600 leading-relaxed">
                       <p>{faq.answer}</p>
                     </div>
-                  </div>
+                  </details>
                 ))}
               </div>
             </div>
@@ -153,7 +154,7 @@ const faqSchema = entry.data.faqs && entry.data.faqs.length > 0 ? {
 
           {/* Tags */}
           {entry.data.tags && entry.data.tags.length > 0 && (
-            <div class="border-t border-stone-250 pt-6 flex flex-wrap gap-2">
+            <div class="border-t border-stone-200 pt-6 flex flex-wrap gap-2">
               {entry.data.tags.map(tag => (
                 <span class="text-xs font-semibold bg-stone-200 text-stone-700 px-3 py-1 rounded-full">
                   #{tag}
@@ -177,9 +178,9 @@ const faqSchema = entry.data.faqs && entry.data.faqs.length > 0 ? {
                     <div class="w-12 h-12 rounded-lg overflow-hidden bg-stone-100 shrink-0">
                       <Image
                         src={relTreatment.data.image}
-                        alt={relTreatment.data.title} sizes="48px"
+                        alt="" sizes="48px"
                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                       format="webp" widths={[160, 480, 960, 1440]} />
+                        format="webp" widths={[48, 96, 144]} />
                     </div>
                     <div class="flex flex-col">
                       <h4 class="text-sm font-bold text-stone-900 group-hover:text-teal-600 transition-colors leading-tight">
